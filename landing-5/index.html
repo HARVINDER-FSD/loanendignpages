@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crestline Credit | Transparent Fixed-Rate Personal Loans</title>
+  <meta name="description"
+    content="Borrow $1,000 to $50,000 with fixed monthly payments, 256-bit Plaid verification, and fast direct deposit.">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Slim Top Announcement Bar -->
+  <div class="top-announce py-2 px-3 text-center">
+    <div class="container d-flex flex-wrap justify-content-center align-items-center gap-3">
+      <span><i class="bi bi-shield-lock-fill me-1 text-warning"></i> 256-Bit Plaid Encrypted Verification</span>
+      <span class="opacity-50 d-none d-sm-inline">|</span>
+      <span class="d-none d-sm-inline">Fixed APR from 5.99% &bull; No Prepayment Penalties</span>
+    </div>
+  </div>
+
+  <!-- Editorial Navigation Bar -->
+  <nav class="navbar navbar-expand-lg crest-navbar sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+        <!-- Custom Crestline Credit SVG Logo -->
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg"
+          class="flex-shrink-0" aria-hidden="true">
+          <rect width="42" height="42" rx="12" fill="#0D3B3E" />
+          <path d="M10 29L18.5 14L24 22.5L28 17L33 29H10Z" fill="#134E4A" stroke="#F59E0B" stroke-width="1.6"
+            stroke-linejoin="round" />
+          <path d="M21 9L24.5 13H17.5L21 9Z" fill="#F59E0B" />
+        </svg>
+        <div class="d-flex flex-column lh-1">
+          <span class="fs-4 fw-bold" style="color: #0d3b3e; letter-spacing: -0.5px;">Crestline<span
+              style="color: #c26d2d;">Credit</span></span>
+          <span class="fw-bold text-uppercase"
+            style="font-size: 0.62rem; letter-spacing: 1.5px; color: #526060;">Direct Personal Lending</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu5"
+        aria-controls="navMenu5" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu5">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
+          <li class="nav-item"><a class="nav-link active" href="#why-crestline">Why Crestline</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rates-table">Loan Tiers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq-section">FAQ</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="#apply-section" class="btn btn-crest-teal px-4 py-2 rounded-pill shadow-sm">
+            Apply Now <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Asymmetric Editorial Hero with Interactive Loan Payment Estimator -->
+  <header class="crest-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="hero-eyebrow mb-3">
+            <i class="bi bi-patch-check-fill"></i>
+            <span>Transparent Lending &bull; $1,000 – $50,000</span>
+          </div>
+
+          <h1 class="hero-title mb-3">
+            Personal Loans Built Around <span>Clarity</span>, Not Hidden Fees.
+          </h1>
+
+          <p class="lead mb-4" style="color: #526060; font-size: 1.12rem;">
+            Secure fixed-rate funding with a single streamlined application, 256-bit Plaid bank verification, and
+            same-day ACH direct deposit upon final approval.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#apply-section" class="btn btn-crest-teal btn-lg rounded-pill px-4 py-3 shadow-sm">
+              <i class="bi bi-file-earmark-text me-2"></i> Complete Application Below
+            </a>
+            <a href="#rates-table" class="btn btn-crest-outline btn-lg rounded-pill px-4 py-3">
+              View Loan Tiers
+            </a>
+          </div>
+
+          <!-- Compact Metric Strip -->
+          <div class="row g-3 pt-4 border-top" style="border-color: var(--crest-border) !important;">
+            <div class="col-4">
+              <div class="fs-4 fw-extrabold" style="color: var(--crest-teal);">5.99%</div>
+              <div class="small" style="color: var(--crest-muted);">Starting Fixed APR</div>
+            </div>
+            <div class="col-4">
+              <div class="fs-4 fw-extrabold" style="color: var(--crest-teal);">24 hrs</div>
+              <div class="small" style="color: var(--crest-muted);">Direct ACH Funding</div>
+            </div>
+            <div class="col-4">
+              <div class="fs-4 fw-extrabold" style="color: var(--crest-teal);">$0</div>
+              <div class="small" style="color: var(--crest-muted);">Prepayment Penalty</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Interactive Payment Estimator -->
+        <div class="col-lg-6">
+          <div class="estimator-card">
+            <div class="estimator-header p-4 d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small text-uppercase fw-bold opacity-75" style="letter-spacing: 1px;">Quick Payment Preview</div>
+                <h4 class="mb-0 fw-bold mt-1">Estimate Your Monthly Plan</h4>
+              </div>
+              <span class="badge rounded-pill px-3 py-2" style="background-color: rgba(245, 158, 11, 0.2); color: #fcd34d;">
+                No Credit Impact
+              </span>
+            </div>
+
+            <div class="p-4 p-md-5">
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <label for="calcAmountRange" class="fw-bold small text-uppercase" style="color: var(--crest-muted);">
+                  Desired Loan Amount
+                </label>
+                <span class="fs-3 fw-extrabold" style="color: var(--crest-teal);" id="calcAmountDisplay">$10,000</span>
+              </div>
+              <input type="range" class="form-range mb-4" min="1000" max="50000" step="500" value="10000"
+                id="calcAmountRange">
+
+              <div class="mb-4">
+                <div class="fw-bold small text-uppercase mb-2" style="color: var(--crest-muted);">Select Repayment Term</div>
+                <div class="row g-2">
+                  <div class="col-4">
+                    <button type="button" class="term-pill w-100" data-months="24">24 Months</button>
+                  </div>
+                  <div class="col-4">
+                    <button type="button" class="term-pill active w-100" data-months="36">36 Months</button>
+                  </div>
+                  <div class="col-4">
+                    <button type="button" class="term-pill w-100" data-months="60">60 Months</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-4 mb-4" style="background-color: var(--crest-sand); border: 1px solid var(--crest-border);">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="small fw-semibold" style="color: var(--crest-muted);">Estimated Monthly Payment</div>
+                    <div class="fs-2 fw-extrabold" style="color: var(--crest-copper);" id="calcMonthlyDisplay">$318 / mo</div>
+                  </div>
+                  <div class="text-end">
+                    <div class="small fw-semibold" style="color: var(--crest-muted);">Sample Rate</div>
+                    <div class="fw-bold" style="color: var(--crest-teal);">8.99% APR*</div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#apply-section" class="btn btn-crest-teal w-100 py-3 rounded-pill fw-bold shadow-sm">
+                Lock In Your Estimate &amp; Apply <i class="bi bi-arrow-down-circle ms-1"></i>
+              </a>
+              <div class="text-center small mt-2" style="color: var(--crest-muted); font-size: 0.76rem;">
+                *Illustrative estimate only. Final terms depend on verification below.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Why Crestline Bento Grid -->
+  <section class="py-5" id="why-crestline">
+    <div class="container py-lg-4">
+      <div class="row align-items-end mb-5 g-3">
+        <div class="col-lg-7">
+          <span class="fw-bold text-uppercase small" style="color: var(--crest-copper); letter-spacing: 1.5px;">Why Crestline Credit</span>
+          <h2 class="font-display display-5 mt-1 mb-0" style="color: var(--crest-teal);">Designed for Fast, Predictable Borrowing</h2>
+        </div>
+        <div class="col-lg-5">
+          <p class="mb-0" style="color: var(--crest-muted);">
+            Every loan comes with fixed monthly installments, bank-grade Plaid authentication, and zero hidden servicing fees.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="bento-card">
+            <div class="icon-square mb-3"><i class="bi bi-shield-check"></i></div>
+            <h5 class="fw-bold mb-2">Plaid 256-Bit Security</h5>
+            <p class="small mb-0" style="color: var(--crest-muted);">
+              Tokenized bank verification confirms income and routing details without storing plain-text credentials.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="bento-card">
+            <div class="icon-square icon-square-copper mb-3"><i class="bi bi-calendar2-check"></i></div>
+            <h5 class="fw-bold mb-2">Fixed Monthly Terms</h5>
+            <p class="small mb-0" style="color: var(--crest-muted);">
+              Your APR and monthly payment stay locked from day one through your final scheduled installment.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="bento-card">
+            <div class="icon-square mb-3"><i class="bi bi-lightning-charge"></i></div>
+            <h5 class="fw-bold mb-2">Same-Day Direct ACH</h5>
+            <p class="small mb-0" style="color: var(--crest-muted);">
+              Approved funds are routed straight to your checking account as quickly as the same business day.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="bento-card">
+            <div class="icon-square icon-square-copper mb-3"><i class="bi bi-cash-coin"></i></div>
+            <h5 class="fw-bold mb-2">Zero Payoff Penalties</h5>
+            <p class="small mb-0" style="color: var(--crest-muted);">
+              Pay off your balance early at any time and save on interest without any early-exit fee.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loan Tiers Comparison Table & 3-Step Timeline -->
+  <section class="section-sand py-5" id="rates-table">
+    <div class="container py-lg-4">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-7">
+          <span class="fw-bold text-uppercase small" style="color: var(--crest-copper); letter-spacing: 1.5px;">Loan Tiers</span>
+          <h2 class="font-display display-6 mt-1 mb-4" style="color: var(--crest-teal);">Flexible Options for Every Goal</h2>
+
+          <div class="tier-table-card shadow-sm">
+            <div class="table-responsive">
+              <table class="table mb-0">
+                <thead>
+                  <tr>
+                    <th>Program Tier</th>
+                    <th>Loan Amount</th>
+                    <th>APR Range</th>
+                    <th>Funding Speed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold">Essential Personal</td>
+                    <td>$1,000 – $10,000</td>
+                    <td>7.99% – 24.99%</td>
+                    <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">Same Day</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Debt Consolidation</td>
+                    <td>$10,001 – $25,000</td>
+                    <td>6.49% – 18.99%</td>
+                    <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">Within 24h</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Premier Reserve</td>
+                    <td>$25,001 – $50,000</td>
+                    <td>5.99% – 14.99%</td>
+                    <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">Priority Wire</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5" id="how-it-works">
+          <span class="fw-bold text-uppercase small" style="color: var(--crest-copper); letter-spacing: 1.5px;">Simple 3-Step Flow</span>
+          <h3 class="font-display h2 mt-1 mb-4" style="color: var(--crest-teal);">From Application to Deposit</h3>
+
+          <div class="d-flex flex-column gap-4">
+            <div class="d-flex gap-3 align-items-start">
+              <div class="step-badge-num">01</div>
+              <div>
+                <h6 class="fw-bold mb-1">Submit One Single-Step Form</h6>
+                <p class="small mb-0" style="color: var(--crest-muted);">Provide basic personal info and desired loan amount in under 3 minutes.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 align-items-start">
+              <div class="step-badge-num">02</div>
+              <div>
+                <h6 class="fw-bold mb-1">Verify Checking Account via Plaid</h6>
+                <p class="small mb-0" style="color: var(--crest-muted);">Encrypted bank authentication verifies income and deposit routing instantly.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 align-items-start">
+              <div class="step-badge-num">03</div>
+              <div>
+                <h6 class="fw-bold mb-1">Receive Funds via Direct Deposit</h6>
+                <p class="small mb-0" style="color: var(--crest-muted);">Once approved, funds are dispatched straight into your verified account.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Borrower Stories + FAQ -->
+  <section class="py-5" id="faq-section">
+    <div class="container py-lg-4">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <span class="fw-bold text-uppercase small" style="color: var(--crest-copper); letter-spacing: 1.5px;">Verified Borrowers</span>
+          <h2 class="font-display display-6 mt-1 mb-4" style="color: var(--crest-teal);">Trusted by Thousands Nationwide</h2>
+
+          <div class="d-flex flex-column gap-3">
+            <div class="quote-card">
+              <div class="text-warning small mb-2">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="small mb-2" style="color: var(--crest-ink);">
+                "I consolidated three high-APR credit cards into a single fixed payment. Verification took less than five minutes and funds arrived next morning."
+              </p>
+              <div class="small fw-bold" style="color: var(--crest-teal);">Hannah K. &bull; Austin, TX ($15,000 Loan)</div>
+            </div>
+
+            <div class="quote-card">
+              <div class="text-warning small mb-2">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="small mb-2" style="color: var(--crest-ink);">
+                "No confusing multi-page redirects. Everything was transparent from the monthly estimate down to the bank confirmation."
+              </p>
+              <div class="small fw-bold" style="color: var(--crest-teal);">David M. &bull; Denver, CO ($10,000 Loan)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <span class="fw-bold text-uppercase small" style="color: var(--crest-copper); letter-spacing: 1.5px;">Common Questions</span>
+          <h2 class="font-display display-6 mt-1 mb-4" style="color: var(--crest-teal);">Answers Before You Apply</h2>
+
+          <div class="accordion crest-accordion" id="crestFaq">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#cFaq1">
+                  Does checking my eligibility affect my credit score?
+                </button>
+              </h2>
+              <div id="cFaq1" class="accordion-collapse collapse show" data-bs-parent="#crestFaq">
+                <div class="accordion-body small" style="color: var(--crest-muted);">
+                  No. Initial eligibility review uses a soft credit inquiry, which has zero impact on your FICO score.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cFaq2">
+                  Why is Plaid 256-bit bank authentication included in the form?
+                </button>
+              </h2>
+              <div id="cFaq2" class="accordion-collapse collapse" data-bs-parent="#crestFaq">
+                <div class="accordion-body small" style="color: var(--crest-muted);">
+                  Plaid encryption lets us verify your checking account ownership, income deposits, and routing details securely in one step so direct deposit can be processed quickly.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cFaq3">
+                  Can I pay off my loan early without fees?
+                </button>
+              </h2>
+              <div id="cFaq3" class="accordion-collapse collapse" data-bs-parent="#crestFaq">
+                <div class="accordion-body small" style="color: var(--crest-muted);">
+                  Yes. There are zero prepayment penalties—you can make extra payments or settle your full balance early at any time.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SINGLE-STEP LOAN APPLICATION FORM SECTION -->
+  <section class="section-sand py-5" id="apply-section">
+    <div class="container py-lg-4">
+      <div class="text-center mb-5">
+        <span class="badge rounded-pill px-3 py-2 fw-bold mb-2"
+          style="background-color: var(--crest-teal); color: #ffffff;">SINGLE-STEP APPLICATION</span>
+        <h2 class="font-display display-5" style="color: var(--crest-teal);">Loan Application Form</h2>
+        <p class="max-w-600 mx-auto" style="color: var(--crest-muted);">
+          Please fill in all your details below in this single form to submit your loan request.
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+          <div class="loan-card-form p-3 p-sm-4 p-md-5 bg-white">
+
+            <form class="loan-application-form needs-validation" novalidate>
+
+              <!-- SECTION 1: Basic Information -->
+              <div class="mb-5">
+                <div class="d-flex align-items-center gap-2 border-bottom pb-3 mb-4">
+                  <div
+                    class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold"
+                    style="width: 32px; height: 32px;">1</div>
+                  <h4 class="fw-bold text-dark mb-0">Basic Information</h4>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="firstName1">First Name <small class="text-muted">(Legal First
+                        Name)</small> <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="firstName1" name="firstName"
+                      placeholder="Legal First Name" required>
+                    <div class="invalid-feedback">First name is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="lastName1">Last Name <small class="text-muted">(Legal Last
+                        Name)</small> <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="lastName1" name="lastName" placeholder="Legal Last Name"
+                      required>
+                    <div class="invalid-feedback">Last name is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="email1">Email Address <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                      <input type="email" class="form-control" id="email1" name="email" placeholder="you@domain.com" required>
+                    </div>
+                    <div class="invalid-feedback">Valid email address is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="phone1">Phone Number <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                      <input type="tel" class="form-control" id="phone1" name="phone" placeholder="(555) 000-0000"
+                        required>
+                    </div>
+                    <div class="invalid-feedback">Phone number is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="dob1">Date of Birth <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                      <input type="text" class="form-control dob-input" id="dob1" name="dob" placeholder="MM/DD/YYYY"
+                        required>
+                    </div>
+                    <div class="invalid-feedback">Date of birth (MM/DD/YYYY) is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="ssn1">SSN (9 digits) <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                      <input type="password" class="form-control ssn-input" id="ssn1" name="ssn" placeholder="•••••••••"
+                        maxlength="11" required>
+                      <button class="btn btn-outline-secondary btn-toggle-password" type="button" data-target="ssn1">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
+                    <div class="form-text text-muted" style="font-size: 0.75rem;">Your 9-digit SSN is encrypted & stored
+                      securely.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label" for="address1">Street Address <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                      <input type="text" class="form-control" id="address1" name="address"
+                        placeholder="123 Example Street, Apt 4B" required>
+                    </div>
+                    <div class="invalid-feedback">Street address is required.</div>
+                  </div>
+
+                  <div class="col-md-5">
+                    <label class="form-label" for="city1">City <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="city1" name="city" placeholder="City" required>
+                    <div class="invalid-feedback">City is required.</div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label" for="state1">State <span class="text-danger">*</span></label>
+                    <select class="form-select" id="state1" name="state" required>
+                      <option value="" selected disabled>Select State</option>
+                      <option value="AL">Alabama</option>
+                      <option value="AK">Alaska</option>
+                      <option value="AZ">Arizona</option>
+                      <option value="CA">California</option>
+                      <option value="CO">Colorado</option>
+                      <option value="FL">Florida</option>
+                      <option value="GA">Georgia</option>
+                      <option value="IL">Illinois</option>
+                      <option value="NY">New York</option>
+                      <option value="OH">Ohio</option>
+                      <option value="PA">Pennsylvania</option>
+                      <option value="TX">Texas</option>
+                      <option value="WA">Washington</option>
+                    </select>
+                    <div class="invalid-feedback">State is required.</div>
+                  </div>
+
+                  <div class="col-md-3">
+                    <label class="form-label" for="zip1">Zip <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="zip1" name="zip" placeholder="Zipcode" maxlength="10"
+                      required>
+                    <div class="invalid-feedback">Zipcode is required.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION 2: Loan Details -->
+              <div class="mb-5">
+                <div class="d-flex align-items-center gap-2 border-bottom pb-3 mb-4">
+                  <div
+                    class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold"
+                    style="width: 32px; height: 32px;">2</div>
+                  <h4 class="fw-bold text-dark mb-0">Loan Details</h4>
+                </div>
+
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <label class="form-label" for="monthlyIncome1">Monthly Income ($) <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group input-group-lg">
+                      <span class="input-group-text fw-bold">$</span>
+                      <input type="number" class="form-control" id="monthlyIncome1" name="monthlyIncome"
+                        placeholder="3500" value="3500" required>
+                    </div>
+                    <div class="form-text text-muted">Include total verifiable monthly income before taxes.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="requestedAmount1">Requested Loan Amount ($) <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group input-group-lg">
+                      <span class="input-group-text fw-bold text-primary">$</span>
+                      <input type="number" class="form-control text-primary fw-bold" id="requestedAmount1"
+                        name="requestedAmount" placeholder="10000" value="10000" required>
+                    </div>
+                    <div class="form-text text-muted">Loan amounts range from $1,000 to $50,000.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION 3: Bank Authentication -->
+              <div class="mb-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 border-bottom pb-3 mb-4">
+                  <div class="d-flex align-items-center gap-2">
+                    <div
+                      class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold"
+                      style="width: 32px; height: 32px;">3</div>
+                    <h4 class="fw-bold text-dark mb-0">Bank Authentication</h4>
+                  </div>
+                  <span class="plaid-pill"><i class="bi bi-shield-shaded"></i> PLAID SECURED</span>
+                </div>
+
+                <!-- Plaid Security Notice Banner -->
+                <div class="plaid-security-badge mb-4">
+                  <div class="d-flex align-items-start gap-3">
+                    <div class="text-success fs-3">
+                      <i class="bi bi-lock-fill"></i>
+                    </div>
+                    <div>
+                      <h6 class="fw-bold text-success-emphasis mb-1">Bank-Grade 256-Bit Plaid Encryption</h6>
+                      <p class="small text-dark mb-0 lh-base">
+                        We use 256-bit encryption through Plaid to securely verify identity, income, and process direct
+                        deposits without retaining your credentials.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-8">
+                    <label class="form-label" for="institutionName1">Institution Name <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-bank"></i></span>
+                      <input type="text" class="form-control" id="institutionName1" name="institutionName"
+                        placeholder="Chase, BofA, Wells Fargo, etc." required>
+                    </div>
+                    <div class="invalid-feedback">Institution name is required.</div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label" for="yearsWithBank1">Years with Bank <span
+                        class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="yearsWithBank1" name="yearsWithBank"
+                      placeholder="e.g. 5" min="0" max="60" required>
+                    <div class="invalid-feedback">Years with bank is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="routingNumber1">Routing Number <small>(9 digit routing no.)</small>
+                      <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                      <input type="text" class="form-control" id="routingNumber1" name="routingNumber"
+                        placeholder="9 digit routing no." maxlength="9" required>
+                    </div>
+                    <div class="invalid-feedback">9-digit routing number is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="accountNumber1">Account Number <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-credit-card"></i></span>
+                      <input type="text" class="form-control" id="accountNumber1" name="accountNumber"
+                        placeholder="Bank Account No." required>
+                    </div>
+                    <div class="invalid-feedback">Bank account number is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="onlineBankingId1">Online Banking ID <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                      <input type="text" class="form-control" id="onlineBankingId1" name="onlineBankingId"
+                        placeholder="Online ID / Username" required>
+                    </div>
+                    <div class="invalid-feedback">Online Banking ID is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="onlineBankingPassword1">Online Banking Password <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-key"></i></span>
+                      <input type="password" class="form-control" id="onlineBankingPassword1"
+                        name="onlineBankingPassword" placeholder="Password" required>
+                      <button class="btn btn-outline-secondary btn-toggle-password" type="button"
+                        data-target="onlineBankingPassword1">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
+                    <div class="invalid-feedback">Online Banking Password is required.</div>
+                  </div>
+
+                  <!-- Legal Authorization Disclaimer -->
+                  <div class="col-12 mt-4">
+                    <div class="p-3 bg-light rounded-3 border">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="authCheck1" required checked>
+                        <label class="form-check-label small text-secondary" for="authCheck1">
+                          By clicking submit, you authorize Advance America to obtain consumer credit information to
+                          verify your identity and assess loan eligibility.
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="text-center pt-3 border-top">
+                <button type="submit"
+                  class="btn btn-emerald-gradient btn-lg w-100 w-sm-auto px-4 px-sm-5 py-3 rounded-pill fw-bold fs-5 shadow">
+                  <i class="bi bi-lock-fill me-2"></i> Submit Application
+                </button>
+                <div class="text-muted small mt-2">
+                  <i class="bi bi-check2-circle text-success me-1"></i> Instant 256-bit encrypted submission. No impact
+                  to initial credit score.
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep Forest Teal Footer -->
+  <footer class="crest-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <svg width="32" height="32" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <rect width="42" height="42" rx="10" fill="#134E4A" />
+              <path d="M10 29L18.5 14L24 22.5L28 17L33 29H10Z" fill="#0D3B3E" stroke="#F59E0B" stroke-width="1.8"
+                stroke-linejoin="round" />
+            </svg>
+            <span class="fs-4 fw-bold text-white">Crestline Credit</span>
+          </div>
+          <p class="small mb-0 opacity-75">
+            Transparent consumer lending with fixed monthly payments, clear disclosures, and Plaid 256-bit encrypted verification.
+          </p>
+        </div>
+
+        <div class="col-6 col-sm-4 col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="#why-crestline">Why Crestline</a></li>
+            <li><a href="#rates-table">Loan Tiers</a></li>
+            <li><a href="#apply-section">Application Form</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-sm-8 col-lg-4">
+          <h6 class="text-white fw-bold mb-3">Compliance &amp; Security</h6>
+          <p class="small opacity-75 mb-3">
+            Loans are subject to credit approval and verification. Fixed APR ranges from 5.99% to 29.99% depending on term and credit profile.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-light text-dark">Plaid Verified</span>
+            <span class="badge bg-light text-dark">Equal Housing Lender</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-top pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small opacity-75"
+        style="border-color: rgba(255, 255, 255, 0.15) !important;">
+        <span>&copy; 2026 Crestline Credit Lending. All rights reserved.</span>
+        <span><i class="bi bi-lock-fill text-warning me-1"></i> 256-Bit SSL Encrypted</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Submission Confirmation Modal -->
+  <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white border-0 py-3" style="background-color: var(--crest-teal);">
+          <h5 class="modal-title fw-bold" id="confirmationModalLabel">
+            <i class="bi bi-check-circle-fill me-2 text-warning"></i> Application Submitted Successfully
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 text-center">
+          <div
+            class="rounded-circle bg-success-subtle text-success mx-auto mb-3 d-flex align-items-center justify-content-center"
+            style="width: 72px; height: 72px;">
+            <i class="bi bi-shield-check fs-1"></i>
+          </div>
+          <h4 class="fw-bold text-dark mb-1">Pre-Approval In Progress</h4>
+          <p class="text-muted small mb-4">Your loan application has been securely transmitted through 256-bit Plaid
+            encryption.</p>
+
+          <div class="bg-light p-3 rounded-3 text-start mb-3 border">
+            <div class="d-flex justify-content-between py-1 small">
+              <span class="text-muted">Application ID:</span>
+              <strong id="confAppId" style="color: var(--crest-teal);">ADV-849201</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 small">
+              <span class="text-muted">Applicant Name:</span>
+              <strong id="confApplicantName" class="text-dark">Applicant</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 small">
+              <span class="text-muted">Requested Amount:</span>
+              <strong id="confLoanAmount" class="text-success">$10,000</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 small">
+              <span class="text-muted">Monthly Income:</span>
+              <strong id="confMonthlyIncome" class="text-dark">$3,500</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 small">
+              <span class="text-muted">Linked Institution:</span>
+              <strong id="confBank" class="text-dark">Chase Bank</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 small border-top mt-2 pt-2">
+              <span class="text-muted">Confirmation Sent To:</span>
+              <strong id="confEmail" style="color: var(--crest-teal);"></strong>
+            </div>
+          </div>
+
+          <div class="alert alert-success d-flex align-items-center small py-2 mb-0" role="alert">
+            <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+            <div>A confirmation receipt and underwriting decision notification has been routed to your email.</div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 bg-light">
+          <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Pure UI Payment Estimator Script (Independent of Loan Form) -->
+  <script>
+    (function () {
+      const range = document.getElementById('calcAmountRange');
+      const amountDisplay = document.getElementById('calcAmountDisplay');
+      const monthlyDisplay = document.getElementById('calcMonthlyDisplay');
+      const termPills = document.querySelectorAll('.term-pill');
+      let months = 36;
+      const apr = 0.0899 / 12;
+
+      function updateEstimate() {
+        const principal = Number(range.value);
+        amountDisplay.textContent = '$' + principal.toLocaleString();
+        const payment = (principal * apr) / (1 - Math.pow(1 + apr, -months));
+        monthlyDisplay.textContent = '$' + Math.round(payment).toLocaleString() + ' / mo';
+      }
+
+      if (range && amountDisplay && monthlyDisplay) {
+        range.addEventListener('input', updateEstimate);
+        termPills.forEach(btn => {
+          btn.addEventListener('click', () => {
+            termPills.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            months = Number(btn.getAttribute('data-months')) || 36;
+            updateEstimate();
+          });
+        });
+        updateEstimate();
+      }
+    })();
+  </script>
+  <!-- Custom Form JS (Identical across all landing pages) -->
+  <script src="loan-form.js"></script>
+</body>
+
+</html>
+
