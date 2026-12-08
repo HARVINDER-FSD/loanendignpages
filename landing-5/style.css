@@ -2,14 +2,14 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --crest-teal: #0d3b3e;
-  --crest-teal-mid: #134e4a;
-  --crest-teal-light: #115e59;
-  --crest-copper: #c26d2d;
-  --crest-amber: #d97706;
+  --crest-teal: #0052cc;
+  --crest-teal-mid: #1066ff;
+  --crest-teal-light: #0052cc;
+  --crest-copper: #0066ff;
+  --crest-amber: #3399ff;
   --crest-ivory: #faf8f5;
-  --crest-sand: #f3efe8;
-  --crest-border: #e6dfd3;
+  --crest-sand: #f0f7ff;
+  --crest-border: #e0eeff;
   --crest-ink: #172121;
   --crest-muted: #526060;
   --font-display: 'DM Serif Display', Georgia, serif;
