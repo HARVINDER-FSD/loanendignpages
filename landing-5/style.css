@@ -75,6 +75,26 @@ img, svg {
   color: var(--crest-teal);
 }
 
+.navbar-brand img {
+  max-height: 42px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.crest-footer img {
+  max-height: 32px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 575.98px) {
+  .navbar-brand img {
+    max-height: 34px;
+  }
+}
+
 /* Buttons */
 .btn-crest-teal {
   background: linear-gradient(135deg, var(--crest-teal) 0%, var(--crest-teal-light) 100%);

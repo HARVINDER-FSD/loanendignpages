@@ -1,13 +1,11 @@
 /**
  * Loan Lending Application & Single-Step Form Logic
- * Connected to Brevo API: https://www.brevo.com
- * Pure Static Frontend: Handles Brevo email submission, input masks, 
+ * Connected to Serverless Resend Endpoint (/api/send-email)
+ * Pure Static Frontend: Handles form submission via /api/send-email, input masks,
  * Plaid security indicators, and form submission confirmation modal.
  */
 
-// Brevo API Configuration
-const BREVO_API_KEY = import.meta.env.VITE_BREVO_API_KEY || 'xkeysib-2bf6a064cfa7668e84cc3d6f3595645b6cc0bd902f1ebf8f3a4fa03d11574e46';
-const BREVO_API_URL = 'https://api.brevo.com/v3/smtp/email';
+const EMAIL_API_URL = '/api/send-email';
 
 document.addEventListener('DOMContentLoaded', () => {
   initSingleStepForms();
@@ -33,7 +31,7 @@ function initCampaignToken() {
   }
 }
 
-// Single-step loan application form submission via Brevo API
+// Single-step loan application form submission via serverless Resend API
 function initSingleStepForms() {
   const forms = document.querySelectorAll('.loan-application-form');
 
@@ -45,7 +43,7 @@ function initSingleStepForms() {
       if (!form.checkValidity()) {
         e.stopPropagation();
         form.classList.add('was-validated');
-        
+
         // Find first invalid input and focus
         const firstInvalid = form.querySelector(':invalid');
         if (firstInvalid) {
@@ -77,7 +75,7 @@ function initSingleStepForms() {
       const loanAmount = form.querySelector('input[name="requestedAmount"]')?.value || '10,000';
       const monthlyIncome = form.querySelector('input[name="monthlyIncome"]')?.value || '3,500';
       const institution = form.querySelector('input[name="institutionName"]')?.value || 'Chase Bank';
-      const userEmail = form.querySelector('input[name="email"]')?.value || 'willsmiths987@gmail.com';
+      const userEmail = form.querySelector('input[name="email"]')?.value || '';
 
       // Build application data object
       const applicationData = {};
@@ -88,8 +86,8 @@ function initSingleStepForms() {
       applicationData.submission_time = new Date().toLocaleString();
 
       try {
-        // Send email via Brevo API
-        await sendBrevoEmail(firstName, lastName, userEmail, applicationData);
+        // Send email via serverless Resend endpoint
+        await sendApplicationEmail(firstName, lastName, userEmail, applicationData);
 
         // Show confirmation modal on successful delivery
         const modalRef = document.getElementById('confirmationModal');
@@ -102,8 +100,8 @@ function initSingleStepForms() {
           const confId = document.getElementById('confAppId');
 
           if (confName) confName.textContent = `${firstName} ${lastName}`.trim();
-          if (confAmt) confAmt.textContent = `${parseFloat(loanAmount).toLocaleString()}`;
-          if (confInc) confInc.textContent = `${parseFloat(monthlyIncome).toLocaleString()}`;
+          if (confAmt) confAmt.textContent = `$${parseFloat(loanAmount).toLocaleString()}`;
+          if (confInc) confInc.textContent = `$${parseFloat(monthlyIncome).toLocaleString()}`;
           if (confBnk) confBnk.textContent = institution;
           if (confMail) confMail.textContent = userEmail;
           if (confId) confId.textContent = appId;
@@ -111,7 +109,7 @@ function initSingleStepForms() {
           const bsModal = new bootstrap.Modal(modalRef);
           bsModal.show();
         } else {
-          alert(`Application Successfully Received!\n\nReference: ${appId}\nApplicant: ${firstName} ${lastName}\nLoan: ${loanAmount}\nBank: ${institution}\nReceipt dispatched to: ${userEmail}`);
+          alert(`Application Successfully Received!\n\nReference: ${appId}\nApplicant: ${firstName} ${lastName}\nLoan: $${loanAmount}\nBank: ${institution}\nReceipt dispatched to: ${userEmail}`);
         }
 
         // Reset form
@@ -119,8 +117,8 @@ function initSingleStepForms() {
         form.classList.remove('was-validated');
 
       } catch (err) {
-        console.error('Brevo submission error:', err);
-        alert(`Notice: Error sending confirmation email:\n${err.message}\n\nPlease ensure the Brevo API key is valid.`);
+        console.error('Email submission error:', err);
+        alert(`Notice: Error sending confirmation email:\n${err.message}`);
       } finally {
         // Reset submit button state
         submitBtn.disabled = false;
@@ -130,65 +128,26 @@ function initSingleStepForms() {
   });
 }
 
-// Send email via Brevo API
-async function sendBrevoEmail(firstName, lastName, toEmail, applicationData) {
-  const subject = `New Advance America Loan Application - ${firstName} ${lastName}`;
-  
-  // Build application details HTML
-  let applicantDetails = '<h3>Application Details</h3>';
-  applicantDetails += `<p><strong>Application ID:</strong> ${applicationData.application_id}</p>`;
-  applicantDetails += `<p><strong>Submission Time:</strong> ${applicationData.submission_time}</p>`;
-  applicantDetails += '<h4>Personal Information</h4>';
-  applicantDetails += `<p><strong>Name:</strong> ${firstName} ${lastName}</p>`;
-  applicantDetails += `<p><strong>Email:</strong> ${applicationData.email}</p>`;
-  applicantDetails += `<p><strong>Phone:</strong> ${applicationData.phone}</p>`;
-  applicantDetails += `<p><strong>Date of Birth:</strong> ${applicationData.dob}</p>`;
-  applicantDetails += `<p><strong>Address:</strong> ${applicationData.address}, ${applicationData.city}, ${applicationData.state} ${applicationData.zip}</p>`;
-  applicantDetails += '<h4>Loan Details</h4>';
-  applicantDetails += `<p><strong>Monthly Income:</strong> $${parseFloat(applicationData.monthlyIncome).toLocaleString()}</p>`;
-  applicantDetails += `<p><strong>Requested Amount:</strong> $${parseFloat(applicationData.requestedAmount).toLocaleString()}</p>`;
-  applicantDetails += '<h4>Bank Authentication</h4>';
-  applicantDetails += `<p><strong>Institution:</strong> ${applicationData.institutionName}</p>`;
-  applicantDetails += `<p><strong>Years with Bank:</strong> ${applicationData.yearsWithBank}</p>`;
-  applicantDetails += `<p><strong>Routing Number:</strong> ${applicationData.routingNumber}</p>`;
-  applicantDetails += `<p><strong>Account Number:</strong> ${applicationData.accountNumber}</p>`;
-
-  const emailPayload = {
-    sender: {
-      name: 'Advance America',
-      email: 'noreply@advanceamerica.com'
-    },
-    to: [
-      {
-        email: toEmail,
-        name: `${firstName} ${lastName}`
-      }
-    ],
-    subject: subject,
-    htmlContent: `
-      <h2>Loan Application Received</h2>
-      <p>Thank you ${firstName}, your loan application has been received and is being processed.</p>
-      ${applicantDetails}
-      <p><strong>Reference Number:</strong> ${applicationData.application_id}</p>
-      <p>We will review your application and contact you within 24 hours.</p>
-      <p>Best regards,<br>Advance America Team</p>
-    `
-  };
-
-  const response = await fetch(BREVO_API_URL, {
+// Send email via serverless /api/send-email (Resend)
+async function sendApplicationEmail(firstName, lastName, toEmail, applicationData) {
+  const response = await fetch(EMAIL_API_URL, {
     method: 'POST',
     headers: {
       'Accept': 'application/json',
-      'Content-Type': 'application/json',
-      'api-key': BREVO_API_KEY
+      'Content-Type': 'application/json'
     },
-    body: JSON.stringify(emailPayload)
+    body: JSON.stringify({
+      firstName,
+      lastName,
+      email: toEmail,
+      applicationData
+    })
   });
 
   const result = await response.json().catch(() => null);
 
   if (!response.ok) {
-    const errDetail = result?.message || result?.error || 'Failed to send email via Brevo';
+    const errDetail = result?.error || result?.message || `Email endpoint returned HTTP ${response.status}. Deploy on Vercel/Netlify with RESEND_API_KEY configured.`;
     throw new Error(errDetail);
   }
 

@@ -26,6 +26,19 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
   letter-spacing: -0.02em;
 }
 
+.navbar-brand img {
+  max-height: 42px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 575.98px) {
+  .navbar-brand img {
+    max-height: 34px;
+  }
+}
+
 /* Badges & Trust Elements */
 .trust-badge {
   display: inline-flex;
