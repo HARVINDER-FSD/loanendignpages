@@ -1,5 +1,5 @@
 const RESEND_API_URL = 'https://api.resend.com/emails';
-const DEFAULT_FROM = 'Quick Advance Cash <onboarding@resend.dev>';
+const DEFAULT_FROM = 'onboarding@resend.dev';
 const DEFAULT_TO = 'reacherdoon@gmail.com';
 
 function escapeHtml(value) {
