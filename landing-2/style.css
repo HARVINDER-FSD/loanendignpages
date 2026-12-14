@@ -94,19 +94,12 @@ h2.display-6, .display-6 {
 }
 
 /* ===== Navbar Responsive Enhancements ===== */
-.navbar-brand svg,
-.navbar-brand img {
-  max-height: 40px;
-  width: auto;
+.navbar-brand svg {
+  max-width: 38px;
   height: auto;
-  object-fit: contain;
 }
 
 @media (max-width: 575.98px) {
-  .navbar-brand svg,
-  .navbar-brand img {
-    max-height: 32px;
-  }
   .navbar-brand .fs-4 {
     font-size: 1.15rem !important;
   }

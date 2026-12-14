@@ -37,9 +37,22 @@
   <!-- Top Navigation Bar -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary sticky-top py-3 shadow">
     <div class="container">
-      <a class="navbar-brand text-decoration-none" href="index.html">
-        <!-- Quick Advance Cash Logo -->
-        <img src="logo.png" alt="Quick Advance Cash Logo" class="flex-shrink-0 rounded-2 bg-white p-1" width="80" height="40" />
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+        <!-- Modern SwiftLend Brand Logo SVG -->
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
+          <rect width="40" height="40" rx="10" fill="url(#swift-grad)"/>
+          <path d="M22 6L11 22H20L18 34L29 18H20L22 6Z" fill="#F59E0B" stroke="#FDE68A" stroke-width="1.2" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="swift-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#1E1B4B"/>
+              <stop stop-color="#4338CA"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="d-flex flex-column lh-1">
+          <span class="fs-4 fw-extrabold text-white tracking-tight" style="letter-spacing:-0.5px;">Swift<span class="text-warning">Lend</span></span>
+          <span class="text-white-50 fw-bold" style="font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase;">Advance America Express</span>
+        </div>
       </a>
 
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu2">
