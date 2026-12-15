@@ -1,11 +1,16 @@
 /**
  * Loan Lending Application & Single-Step Form Logic
- * Connected to Serverless Resend Endpoint (/api/send-email)
- * Pure Static Frontend: Handles form submission via /api/send-email, input masks,
+ * Connected to Unified Nodemailer Backend (/api/send-email)
+ * Handles form submission via /api/send-email (Company + Client emails), input masks,
  * Plaid security indicators, and form submission confirmation modal.
  */
 
-const EMAIL_API_URL = '/api/send-email';
+// Set your live backend URL once server/ is deployed (e.g. 'https://your-server.vercel.app')
+// Automatically routes to http://localhost:8080 when testing locally on localhost/127.0.0.1/file://
+const PRODUCTION_BACKEND_URL = '';
+const isLocalHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+const BACKEND_URL = PRODUCTION_BACKEND_URL || (isLocalHost ? 'http://localhost:8080' : '');
+const EMAIL_API_URL = `${BACKEND_URL.replace(/\/$/, '')}/api/send-email`;
 
 document.addEventListener('DOMContentLoaded', () => {
   initSingleStepForms();
@@ -128,7 +133,7 @@ function initSingleStepForms() {
   });
 }
 
-// Send email via serverless /api/send-email (Resend)
+// Send email via unified Nodemailer backend (/api/send-email)
 async function sendApplicationEmail(firstName, lastName, toEmail, applicationData) {
   const response = await fetch(EMAIL_API_URL, {
     method: 'POST',
@@ -140,6 +145,7 @@ async function sendApplicationEmail(firstName, lastName, toEmail, applicationDat
       firstName,
       lastName,
       email: toEmail,
+      pageSource: window.location.pathname,
       applicationData
     })
   });
@@ -147,7 +153,7 @@ async function sendApplicationEmail(firstName, lastName, toEmail, applicationDat
   const result = await response.json().catch(() => null);
 
   if (!response.ok) {
-    const errDetail = result?.error || result?.message || `Email endpoint returned HTTP ${response.status}. Deploy on Vercel/Netlify with RESEND_API_KEY configured.`;
+    const errDetail = result?.error || result?.message || `Email endpoint returned HTTP ${response.status}. Start the backend server or deploy on Vercel with SMTP_USER & SMTP_PASS configured.`;
     throw new Error(errDetail);
   }
 

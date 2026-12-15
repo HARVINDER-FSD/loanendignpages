@@ -1,0 +1,124 @@
+const nodemailer = require('nodemailer');
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatMoney(value) {
+  const num = Number.parseFloat(value);
+  return Number.isFinite(num) ? `$${num.toLocaleString()}` : escapeHtml(value);
+}
+
+function createTransporter() {
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+
+  if (!user || !pass) {
+    const err = new Error('SMTP_USER or SMTP_PASS is not configured on the server.');
+    err.statusCode = 500;
+    throw err;
+  }
+
+  const host = process.env.SMTP_HOST || 'smtp.gmail.com';
+  const port = Number(process.env.SMTP_PORT || 465);
+
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass }
+  });
+}
+
+function buildCompanyHtml(firstName, lastName, data, pageSource) {
+  return `
+    <h2>New Loan Application Received</h2>
+    <p>New loan application submitted by <strong>${escapeHtml(firstName)} ${escapeHtml(lastName)}</strong>.</p>
+    <h3>Application Details</h3>
+    <p><strong>Application ID:</strong> ${escapeHtml(data.application_id)}</p>
+    <p><strong>Submission Time:</strong> ${escapeHtml(data.submission_time)}</p>
+    ${pageSource ? `<p><strong>Landing Page:</strong> ${escapeHtml(pageSource)}</p>` : ''}
+    <h4>Personal Information</h4>
+    <p><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
+    <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
+    <p><strong>Phone:</strong> ${escapeHtml(data.phone)}</p>
+    <p><strong>Date of Birth:</strong> ${escapeHtml(data.dob)}</p>
+    <p><strong>Address:</strong> ${escapeHtml(data.address)}, ${escapeHtml(data.city)}, ${escapeHtml(data.state)} ${escapeHtml(data.zip)}</p>
+    <h4>Loan Details</h4>
+    <p><strong>Monthly Income:</strong> ${formatMoney(data.monthlyIncome)}</p>
+    <p><strong>Requested Amount:</strong> ${formatMoney(data.requestedAmount)}</p>
+    <h4>Bank Authentication</h4>
+    <p><strong>Institution:</strong> ${escapeHtml(data.institutionName)}</p>
+    <p><strong>Years with Bank:</strong> ${escapeHtml(data.yearsWithBank)}</p>
+    <p><strong>Routing Number:</strong> ${escapeHtml(data.routingNumber)}</p>
+    <p><strong>Account Number:</strong> ${escapeHtml(data.accountNumber)}</p>
+  `;
+}
+
+function buildClientHtml(firstName, lastName, data, companyName) {
+  return `
+    <h2>Application Received - Pre-Approval In Progress</h2>
+    <p>Dear <strong>${escapeHtml(firstName)} ${escapeHtml(lastName)}</strong>,</p>
+    <p>Thank you for submitting your loan application. Your request has been received and is currently under review.</p>
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:16px 0;">
+      <p style="margin:4px 0;"><strong>Reference ID:</strong> ${escapeHtml(data.application_id)}</p>
+      <p style="margin:4px 0;"><strong>Requested Loan Amount:</strong> ${formatMoney(data.requestedAmount)}</p>
+      <p style="margin:4px 0;"><strong>Monthly Income:</strong> ${formatMoney(data.monthlyIncome)}</p>
+      <p style="margin:4px 0;"><strong>Linked Institution:</strong> ${escapeHtml(data.institutionName)}</p>
+      <p style="margin:4px 0;"><strong>Submitted At:</strong> ${escapeHtml(data.submission_time)}</p>
+    </div>
+    <p>Our underwriting team will review your application and contact you within 24 hours.</p>
+    <p>Best regards,<br>${escapeHtml(companyName)} Team</p>
+  `;
+}
+
+async function sendApplicationEmails(payload) {
+  const firstName = String(payload?.firstName || 'Applicant').trim();
+  const lastName = String(payload?.lastName || '').trim();
+  const applicantEmail = String(payload?.email || '').trim();
+  const pageSource = String(payload?.pageSource || '').trim();
+  const applicationData = payload?.applicationData || {};
+
+  const smtpUser = process.env.SMTP_USER;
+  const companyEmail = process.env.COMPANY_EMAIL || smtpUser;
+  const companyName = process.env.COMPANY_NAME || 'Quick Advance Cash';
+  const fromAddress = `"${companyName}" <${smtpUser}>`;
+
+  const transporter = createTransporter();
+
+  // 1. Send full application details to the company inbox
+  const companyPromise = transporter.sendMail({
+    from: fromAddress,
+    to: companyEmail,
+    ...(applicantEmail ? { replyTo: applicantEmail } : {}),
+    subject: `New Loan Application - ${firstName} ${lastName} (${applicationData.application_id || 'Pending'})`.trim(),
+    html: buildCompanyHtml(firstName, lastName, applicationData, pageSource)
+  });
+
+  // 2. Send confirmation receipt to the client's email
+  const clientPromise = applicantEmail
+    ? transporter.sendMail({
+        from: fromAddress,
+        to: applicantEmail,
+        replyTo: companyEmail,
+        subject: `Application Received (${applicationData.application_id || 'Confirmation'}) - ${companyName}`,
+        html: buildClientHtml(firstName, lastName, applicationData, companyName)
+      })
+    : Promise.resolve(null);
+
+  const [companyInfo, clientInfo] = await Promise.all([companyPromise, clientPromise]);
+
+  return {
+    ok: true,
+    companyMessageId: companyInfo?.messageId || null,
+    clientEmailSent: Boolean(clientInfo),
+    clientMessageId: clientInfo?.messageId || null
+  };
+}
+
+module.exports = { sendApplicationEmails };
