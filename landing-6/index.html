@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LendingTree | Compare Personal Loan Offers in Minutes</title>
+  <meta name="description"
+    content="When banks compete, you win. Compare personalized loan options up to $50,000 with 256-bit Plaid bank verification.">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Slogan Bar -->
+  <div class="lt-topbar py-2 px-3 text-center">
+    <div class="container d-flex flex-wrap justify-content-center align-items-center gap-3">
+      <span><i class="bi bi-check-circle-fill me-1" style="color: var(--lt-mint);"></i> When banks compete, you win.</span>
+      <span class="opacity-50 d-none d-sm-inline">|</span>
+      <span class="d-none d-sm-inline">256-Bit Plaid Bank Authentication &bull; Fast Pre-Approval</span>
+    </div>
+  </div>
+
+  <!-- Wix #SITE_HEADER Dark Navy Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark lt-navbar sticky-top py-2 shadow-sm">
+    <div class="container">
+      <a class="navbar-brand text-decoration-none" href="index.html">
+        <img src="logo.jpg" alt="LendingTree Logo" width="155" height="69" />
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu6"
+        aria-controls="navMenu6" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu6">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#apply-section">Personal Loans</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#security">Bank Authentication</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="#apply-section" class="btn btn-lt-mint px-4 py-2 rounded-pill shadow-sm">
+            Continue Request <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="lt-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="lt-eyebrow mb-3">
+            <i class="bi bi-shield-check"></i>
+            <span>Personal Loans &bull; $1,000 – $50,000</span>
+          </div>
+
+          <h1 class="lt-hero-title mb-3">
+            Find the Right <span>Personal Loan</span> Rate for You.
+          </h1>
+
+          <p class="lead mb-4" style="color: var(--lt-muted); font-size: 1.15rem;">
+            Need to consolidate debt or make a large purchase? We bring the lenders to you so you can shop and compare
+            personal loan offers in minutes.
+          </p>
+
+          <!-- Interactive Loan Purpose Selector (matches Wix hero bullseye options) -->
+          <div class="mb-4">
+            <div class="small fw-bold text-uppercase mb-2" style="color: var(--lt-navy); letter-spacing: 0.08em;">
+              Select Loan Purpose
+            </div>
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <button type="button" class="purpose-pill w-100" data-purpose="Debt Consolidation">
+                  <span class="dot"></span> Debt Consolidation
+                </button>
+              </div>
+              <div class="col-sm-6">
+                <button type="button" class="purpose-pill active w-100" data-purpose="Home Improvements">
+                  <span class="dot"></span> Home Improvements
+                </button>
+              </div>
+              <div class="col-sm-6">
+                <button type="button" class="purpose-pill w-100" data-purpose="Pay Off Credit Cards">
+                  <span class="dot"></span> Pay Off Credit Cards Faster
+                </button>
+              </div>
+              <div class="col-sm-6">
+                <button type="button" class="purpose-pill w-100" data-purpose="Major Purchase">
+                  <span class="dot"></span> Home Buying &amp; Major Purchase
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="#apply-section" class="btn btn-lt-primary btn-lg rounded-pill px-5 py-3 shadow-sm">
+              Continue My Request <i class="bi bi-arrow-down-circle ms-2"></i>
+            </a>
+            <span class="small fw-semibold" style="color: var(--lt-muted);">
+              <i class="bi bi-lock-fill me-1" style="color: var(--lt-mint);"></i> 256-Bit Encrypted
+            </span>
+          </div>
+        </div>
+
+        <div class="col-lg-6 text-center">
+          <div class="bg-white p-3 p-md-4 rounded-4 shadow-sm border" style="border-color: var(--lt-border) !important;">
+            <img src="hero-bullseye.webp" alt="Personal Loan Options" class="img-fluid rounded-3" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="py-5 bg-white" id="features">
+    <div class="container py-lg-4">
+      <div class="text-center mb-5">
+        <span class="fw-bold text-uppercase small" style="color: var(--lt-mint); letter-spacing: 1.5px;">Why LendingTree</span>
+        <h2 class="font-serif display-5 mt-1" style="color: var(--lt-navy);">Smart Tools for Confident Borrowing</h2>
+        <p class="max-w-600 mx-auto mb-0" style="color: var(--lt-muted);">
+          Take control of your finances with clear rates, fast verification, and flexible repayment plans.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="lt-card">
+            <div class="lt-icon-box mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+            <h5 class="fw-bold mb-2">Compare Personalized Rates</h5>
+            <p class="small mb-0" style="color: var(--lt-muted);">
+              Review fixed monthly terms and competitive APR options tailored to your income and loan goal.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="lt-card" id="security">
+            <div class="lt-icon-box mb-3"><i class="bi bi-shield-lock"></i></div>
+            <h5 class="fw-bold mb-2">Plaid E-Verification</h5>
+            <p class="small mb-0" style="color: var(--lt-muted);">
+              256-bit bank-level authentication confirms account ownership and speeds up direct deposit approval.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="lt-card">
+            <div class="lt-icon-box mb-3"><i class="bi bi-lightning-charge"></i></div>
+            <h5 class="fw-bold mb-2">Fast Direct Deposit</h5>
+            <p class="small mb-0" style="color: var(--lt-muted);">
+              Complete one single-step application below and receive funds directly into your checking account.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Testimonials -->
+  <section class="py-5" id="reviews" style="background-color: var(--lt-ice);">
+    <div class="container py-lg-4">
+      <div class="text-center mb-5">
+        <span class="fw-bold text-uppercase small" style="color: var(--lt-cobalt); letter-spacing: 1.5px;">Our Clients</span>
+        <h2 class="font-serif display-5 mt-1" style="color: var(--lt-navy);">What People Say</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="lt-card">
+            <div class="mb-2" style="color: var(--lt-mint);">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+            <p class="small mb-3" style="color: var(--lt-navy);">
+              "User-friendly and efficient from start to finish. I compared offers in minutes and consolidated my cards into one simple payment."
+            </p>
+            <div class="small fw-bold" style="color: var(--lt-cobalt);">Sarah Johnson &bull; Verified Borrower</div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="lt-card">
+            <div class="mb-2" style="color: var(--lt-mint);">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+            <p class="small mb-3" style="color: var(--lt-navy);">
+              "Intuitive, secure, and simplified my entire loan process. Bank verification took less than a minute."
+            </p>
+            <div class="small fw-bold" style="color: var(--lt-cobalt);">Michael Lee &bull; Verified Borrower</div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="lt-card">
+            <div class="mb-2" style="color: var(--lt-mint);">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+            <p class="small mb-3" style="color: var(--lt-navy);">
+              "Transparent disclosures and clear monthly numbers with zero hidden surprises. Highly recommended."
+            </p>
+            <div class="small fw-bold" style="color: var(--lt-cobalt);">Emily Chen &bull; Verified Borrower</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SINGLE-STEP LOAN APPLICATION FORM SECTION -->
+  <section class="lt-form-section py-5" id="apply-section">
+    <div class="container py-lg-4">
+      <div class="text-center mb-5">
+        <span class="badge rounded-pill px-3 py-2 fw-bold mb-2"
+          style="background-color: var(--lt-navy); color: #ffffff;">ACCOUNT CREATION &amp; APPLICATION</span>
+        <h2 class="font-serif display-5" style="color: var(--lt-navy);">Loan Application Form</h2>
+        <p class="max-w-600 mx-auto" style="color: var(--lt-muted);">
+          Please fill in all your details below in this single form to submit your loan request.
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+          <div class="loan-card-form p-3 p-sm-4 p-md-5 bg-white">
+
+            <form class="loan-application-form needs-validation" novalidate>
+
+              <!-- SECTION 1: Basic Information -->
+              <div class="mb-5">
+                <div class="d-flex align-items-center gap-2 border-bottom pb-3 mb-4">
+                  <div
+                    class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold"
+                    style="width: 32px; height: 32px;">1</div>
+                  <h4 class="fw-bold text-dark mb-0">Basic Information</h4>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="firstName1">First Name <small class="text-muted">(Legal First
+                        Name)</small> <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="firstName1" name="firstName"
+                      placeholder="Legal First Name" required>
+                    <div class="invalid-feedback">First name is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="lastName1">Last Name <small class="text-muted">(Legal Last
+                        Name)</small> <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="lastName1" name="lastName" placeholder="Legal Last Name"
+                      required>
+                    <div class="invalid-feedback">Last name is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="email1">Email Address <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                      <input type="email" class="form-control" id="email1" name="email" placeholder="you@domain.com" required>
+                    </div>
+                    <div class="invalid-feedback">Valid email address is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="phone1">Phone Number <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                      <input type="tel" class="form-control" id="phone1" name="phone" placeholder="(555) 000-0000"
+                        required>
+                    </div>
+                    <div class="invalid-feedback">Phone number is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="dob1">Date of Birth <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                      <input type="text" class="form-control dob-input" id="dob1" name="dob" placeholder="MM/DD/YYYY"
+                        required>
+                    </div>
+                    <div class="invalid-feedback">Date of birth (MM/DD/YYYY) is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="ssn1">SSN (9 digits) <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                      <input type="password" class="form-control ssn-input" id="ssn1" name="ssn" placeholder="•••••••••"
+                        maxlength="11" required>
+                      <button class="btn btn-outline-secondary btn-toggle-password" type="button" data-target="ssn1">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
+                    <div class="form-text text-muted" style="font-size: 0.75rem;">Your 9-digit SSN is encrypted & stored
+                      securely.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label" for="address1">Street Address <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                      <input type="text" class="form-control" id="address1" name="address"
+                        placeholder="123 Example Street, Apt 4B" required>
+                    </div>
+                    <div class="invalid-feedback">Street address is required.</div>
+                  </div>
+
+                  <div class="col-md-5">
+                    <label class="form-label" for="city1">City <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="city1" name="city" placeholder="City" required>
+                    <div class="invalid-feedback">City is required.</div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label" for="state1">State <span class="text-danger">*</span></label>
+                    <select class="form-select" id="state1" name="state" required>
+                      <option value="" selected disabled>Select State</option>
+                      <option value="AL">Alabama</option>
+                      <option value="AK">Alaska</option>
+                      <option value="AZ">Arizona</option>
+                      <option value="CA">California</option>
+                      <option value="CO">Colorado</option>
+                      <option value="FL">Florida</option>
+                      <option value="GA">Georgia</option>
+                      <option value="IL">Illinois</option>
+                      <option value="NY">New York</option>
+                      <option value="OH">Ohio</option>
+                      <option value="PA">Pennsylvania</option>
+                      <option value="TX">Texas</option>
+                      <option value="WA">Washington</option>
+                    </select>
+                    <div class="invalid-feedback">State is required.</div>
+                  </div>
+
+                  <div class="col-md-3">
+                    <label class="form-label" for="zip1">Zip <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="zip1" name="zip" placeholder="Zipcode" maxlength="10"
+                      required>
+                    <div class="invalid-feedback">Zipcode is required.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION 2: Loan Details -->
+              <div class="mb-5">
+                <div class="d-flex align-items-center gap-2 border-bottom pb-3 mb-4">
+                  <div
+                    class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold"
+                    style="width: 32px; height: 32px;">2</div>
+                  <h4 class="fw-bold text-dark mb-0">Loan Details</h4>
+                </div>
+
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <label class="form-label" for="monthlyIncome1">Monthly Income ($) <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group input-group-lg">
+                      <span class="input-group-text fw-bold">$</span>
+                      <input type="number" class="form-control" id="monthlyIncome1" name="monthlyIncome"
+                        placeholder="3500" value="3500" required>
+                    </div>
+                    <div class="form-text text-muted">Include total verifiable monthly income before taxes.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="requestedAmount1">Requested Loan Amount ($) <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group input-group-lg">
+                      <span class="input-group-text fw-bold text-primary">$</span>
+                      <input type="number" class="form-control text-primary fw-bold" id="requestedAmount1"
+                        name="requestedAmount" placeholder="10000" value="10000" required>
+                    </div>
+                    <div class="form-text text-muted">Loan amounts range from $1,000 to $50,000.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION 3: Bank Authentication -->
+              <div class="mb-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 border-bottom pb-3 mb-4">
+                  <div class="d-flex align-items-center gap-2">
+                    <div
+                      class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold"
+                      style="width: 32px; height: 32px;">3</div>
+                    <h4 class="fw-bold text-dark mb-0">Bank Authentication</h4>
+                  </div>
+                  <span class="plaid-pill"><i class="bi bi-shield-shaded"></i> PLAID SECURED</span>
+                </div>
+
+                <!-- Plaid Security Notice Banner -->
+                <div class="plaid-security-badge mb-4">
+                  <div class="d-flex align-items-start gap-3">
+                    <div class="text-success fs-3">
+                      <i class="bi bi-lock-fill"></i>
+                    </div>
+                    <div>
+                      <h6 class="fw-bold text-success-emphasis mb-1">Bank-Grade 256-Bit Plaid Encryption</h6>
+                      <p class="small text-dark mb-0 lh-base">
+                        We use 256-bit encryption through Plaid to securely verify identity, income, and process direct
+                        deposits without retaining your credentials.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-8">
+                    <label class="form-label" for="institutionName1">Institution Name <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-bank"></i></span>
+                      <input type="text" class="form-control" id="institutionName1" name="institutionName"
+                        placeholder="Chase, BofA, Wells Fargo, etc." required>
+                    </div>
+                    <div class="invalid-feedback">Institution name is required.</div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label" for="yearsWithBank1">Years with Bank <span
+                        class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="yearsWithBank1" name="yearsWithBank"
+                      placeholder="e.g. 5" min="0" max="60" required>
+                    <div class="invalid-feedback">Years with bank is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="routingNumber1">Routing Number <small>(9 digit routing no.)</small>
+                      <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                      <input type="text" class="form-control" id="routingNumber1" name="routingNumber"
+                        placeholder="9 digit routing no." maxlength="9" required>
+                    </div>
+                    <div class="invalid-feedback">9-digit routing number is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="accountNumber1">Account Number <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-credit-card"></i></span>
+                      <input type="text" class="form-control" id="accountNumber1" name="accountNumber"
+                        placeholder="Bank Account No." required>
+                    </div>
+                    <div class="invalid-feedback">Bank account number is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="onlineBankingId1">Online Banking ID <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                      <input type="text" class="form-control" id="onlineBankingId1" name="onlineBankingId"
+                        placeholder="Online ID / Username" required>
+                    </div>
+                    <div class="invalid-feedback">Online Banking ID is required.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="onlineBankingPassword1">Online Banking Password <span
+                        class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-key"></i></span>
+                      <input type="password" class="form-control" id="onlineBankingPassword1"
+                        name="onlineBankingPassword" placeholder="Password" required>
+                      <button class="btn btn-outline-secondary btn-toggle-password" type="button"
+                        data-target="onlineBankingPassword1">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
+                    <div class="invalid-feedback">Online Banking Password is required.</div>
+                  </div>
+
+                  <!-- Legal Authorization Disclaimer -->
+                  <div class="col-12 mt-4">
+                    <div class="p-3 bg-light rounded-3 border">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="authCheck1" required checked>
+                        <label class="form-check-label small text-secondary" for="authCheck1">
+                          By clicking submit, you authorize LendingTree to obtain consumer credit information to
+                          verify your identity and assess loan eligibility.
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="text-center pt-3 border-top">
+                <button type="submit"
+                  class="btn btn-emerald-gradient btn-lg w-100 w-sm-auto px-4 px-sm-5 py-3 rounded-pill fw-bold fs-5 shadow">
+                  <i class="bi bi-lock-fill me-2"></i> Submit Application
+                </button>
+                <div class="text-muted small mt-2">
+                  <i class="bi bi-check2-circle text-success me-1"></i> Instant 256-bit encrypted submission. No impact
+                  to initial credit score.
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wix #SITE_FOOTER Dark Navy Footer -->
+  <footer class="lt-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-5">
+          <div class="mb-3">
+            <img src="logo.jpg" alt="LendingTree Logo" width="155" height="69" />
+          </div>
+          <p class="small mb-2 opacity-75">
+            LendingTree, LLC is a Marketing Lead Generator and is a Duly Licensed Mortgage Broker, with its main office
+            located at 1415 Vantage Park Drive, Suite 700, Charlotte, NC 28203. NMLS Unique Identifier #1136.
+          </p>
+        </div>
+
+        <div class="col-6 col-sm-4 col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#reviews">Borrower Reviews</a></li>
+            <li><a href="#apply-section">Application Form</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-sm-8 col-lg-4">
+          <h6 class="text-white fw-bold mb-3">Compliance &amp; Security</h6>
+          <p class="small opacity-75 mb-3">
+            Directed at, and made available to, persons in the continental U.S., Alaska and Hawaii only.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-light text-dark">Plaid 256-Bit Verified</span>
+            <span class="badge bg-light text-dark">NMLS #1136</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-top pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small opacity-75"
+        style="border-color: rgba(255, 255, 255, 0.14) !important;">
+        <span>&copy; 2026 LendingTree, LLC. All Rights Reserved.</span>
+        <span><i class="bi bi-lock-fill me-1" style="color: var(--lt-mint);"></i> 256-Bit SSL Encrypted</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Submission Confirmation Modal -->
+  <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white border-0 py-3" style="background-color: var(--lt-navy);">
+          <h5 class="modal-title fw-bold" id="confirmationModalLabel">
+            <i class="bi bi-check-circle-fill me-2" style="color: var(--lt-mint);"></i> Application Submitted Successfully
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 text-center">
+          <div
+            class="rounded-circle bg-success-subtle text-success mx-auto mb-3 d-flex align-items-center justify-content-center"
+            style="width: 72px; height: 72px;">
+            <i class="bi bi-shield-check fs-1"></i>
+          </div>
+          <h4 class="fw-bold text-dark mb-1">Pre-Approval In Progress</h4>
+          <p class="text-muted small mb-4">Your loan application has been securely transmitted through 256-bit Plaid
+            encryption.</p>
+
+          <div class="bg-light p-3 rounded-3 text-start mb-3 border">
+            <div class="d-flex justify-content-between py-1 small">
+              <span class="text-muted">Application ID:</span>
+              <strong id="confAppId" style="color: var(--lt-navy);">ADV-849201</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 small">
+              <span class="text-muted">Applicant Name:</span>
+              <strong id="confApplicantName" class="text-dark">Applicant</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 small">
+              <span class="text-muted">Requested Amount:</span>
+              <strong id="confLoanAmount" style="color: var(--lt-mint);">$10,000</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 small">
+              <span class="text-muted">Monthly Income:</span>
+              <strong id="confMonthlyIncome" class="text-dark">$3,500</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 small">
+              <span class="text-muted">Linked Institution:</span>
+              <strong id="confBank" class="text-dark">Chase Bank</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 small border-top mt-2 pt-2">
+              <span class="text-muted">Confirmation Sent To:</span>
+              <strong id="confEmail" style="color: var(--lt-navy);"></strong>
+            </div>
+          </div>
+
+          <div class="alert alert-success d-flex align-items-center small py-2 mb-0" role="alert">
+            <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+            <div>A confirmation receipt and underwriting decision notification has been routed to your email.</div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 bg-light">
+          <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Loan Purpose Pill Toggle (UI only) -->
+  <script>
+    document.querySelectorAll('.purpose-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.purpose-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+  <!-- Custom Form JS (Resend Serverless Handler) -->
+  <script src="loan-form.js"></script>
+</body>
+
+</html>
