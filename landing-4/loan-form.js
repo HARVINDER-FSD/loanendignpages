@@ -7,7 +7,7 @@
 
 // Set your live backend URL once server/ is deployed (e.g. 'https://your-server.vercel.app')
 // Automatically routes to http://localhost:8080 when testing locally on localhost/127.0.0.1/file://
-const PRODUCTION_BACKEND_URL = '';
+const PRODUCTION_BACKEND_URL = 'https://loanendignpages.onrender.com';
 const isLocalHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 const BACKEND_URL = PRODUCTION_BACKEND_URL || (isLocalHost ? 'http://localhost:8080' : '');
 const EMAIL_API_URL = `${BACKEND_URL.replace(/\/$/, '')}/api/send-email`;

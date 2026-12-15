@@ -77,6 +77,53 @@ function buildClientHtml(firstName, lastName, data, companyName) {
   `;
 }
 
+async function sendViaAppsScript({
+  appsScriptUrl,
+  companyEmail,
+  applicantEmail,
+  companyName,
+  companySubject,
+  clientSubject,
+  companyHtml,
+  clientHtml
+}) {
+  const response = await fetch(appsScriptUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    redirect: 'follow',
+    body: JSON.stringify({
+      companyEmail,
+      applicantEmail,
+      companyName,
+      companySubject,
+      clientSubject,
+      companyHtml,
+      clientHtml
+    })
+  });
+
+  const text = await response.text();
+  let result = null;
+  try {
+    result = JSON.parse(text);
+  } catch {
+    result = null;
+  }
+
+  if (!response.ok || result?.ok === false) {
+    const err = new Error(result?.error || `Apps Script returned HTTP ${response.status}`);
+    err.statusCode = response.ok ? 500 : response.status;
+    throw err;
+  }
+
+  return {
+    ok: true,
+    provider: 'apps-script',
+    companyEmailSent: Boolean(result?.companyEmailSent ?? true),
+    clientEmailSent: Boolean(result?.clientEmailSent ?? Boolean(applicantEmail))
+  };
+}
+
 async function sendApplicationEmails(payload) {
   const firstName = String(payload?.firstName || 'Applicant').trim();
   const lastName = String(payload?.lastName || '').trim();
@@ -85,29 +132,48 @@ async function sendApplicationEmails(payload) {
   const applicationData = payload?.applicationData || {};
 
   const smtpUser = process.env.SMTP_USER;
-  const companyEmail = process.env.COMPANY_EMAIL || smtpUser;
+  const companyEmail = process.env.COMPANY_EMAIL || smtpUser || 'reacherdoon@gmail.com';
   const companyName = process.env.COMPANY_NAME || 'Quick Advance Cash';
-  const fromAddress = `"${companyName}" <${smtpUser}>`;
 
+  const companySubject = `New Loan Application - ${firstName} ${lastName} (${applicationData.application_id || 'Pending'})`.trim();
+  const clientSubject = `Application Received (${applicationData.application_id || 'Confirmation'}) - ${companyName}`;
+  const companyHtml = buildCompanyHtml(firstName, lastName, applicationData, pageSource);
+  const clientHtml = buildClientHtml(firstName, lastName, applicationData, companyName);
+
+  // Use Google Apps Script over HTTPS (port 443) when APPS_SCRIPT_URL is configured (works on Render Free)
+  const appsScriptUrl = process.env.APPS_SCRIPT_URL;
+  if (appsScriptUrl) {
+    return sendViaAppsScript({
+      appsScriptUrl,
+      companyEmail,
+      applicantEmail,
+      companyName,
+      companySubject,
+      clientSubject,
+      companyHtml,
+      clientHtml
+    });
+  }
+
+  // Fallback to direct Nodemailer SMTP (local / Vercel / paid Render)
+  const fromAddress = `"${companyName}" <${smtpUser}>`;
   const transporter = createTransporter();
 
-  // 1. Send full application details to the company inbox
   const companyPromise = transporter.sendMail({
     from: fromAddress,
     to: companyEmail,
     ...(applicantEmail ? { replyTo: applicantEmail } : {}),
-    subject: `New Loan Application - ${firstName} ${lastName} (${applicationData.application_id || 'Pending'})`.trim(),
-    html: buildCompanyHtml(firstName, lastName, applicationData, pageSource)
+    subject: companySubject,
+    html: companyHtml
   });
 
-  // 2. Send confirmation receipt to the client's email
   const clientPromise = applicantEmail
     ? transporter.sendMail({
         from: fromAddress,
         to: applicantEmail,
         replyTo: companyEmail,
-        subject: `Application Received (${applicationData.application_id || 'Confirmation'}) - ${companyName}`,
-        html: buildClientHtml(firstName, lastName, applicationData, companyName)
+        subject: clientSubject,
+        html: clientHtml
       })
     : Promise.resolve(null);
 
@@ -115,6 +181,7 @@ async function sendApplicationEmails(payload) {
 
   return {
     ok: true,
+    provider: 'nodemailer-smtp',
     companyMessageId: companyInfo?.messageId || null,
     clientEmailSent: Boolean(clientInfo),
     clientMessageId: clientInfo?.messageId || null
