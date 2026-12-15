@@ -4,6 +4,7 @@
   "description": "Separate unified Nodemailer backend server for all loan lending landing pages",
   "main": "index.js",
   "scripts": {
+    "build": "echo No build step needed",
     "start": "node index.js",
     "dev": "node index.js"
   },
