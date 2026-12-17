@@ -81,7 +81,7 @@ function buildAdminHtml(firstName, lastName, data, pageSource, resolvedClient) {
   `;
 }
 
-function buildClientHtml(firstName, lastName, data, companyName, pageSource, resolvedClient) {
+function buildClientHtml(firstName, lastName, data, pageSource, resolvedClient) {
   const greetingName = resolvedClient?.name || `${firstName} ${lastName}`.trim();
   return `
     <h2>New Landing Page Form Submission</h2>
@@ -90,7 +90,6 @@ function buildClientHtml(firstName, lastName, data, companyName, pageSource, res
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:16px 0;">
       ${buildApplicationDetailsHtml(firstName, lastName, data, pageSource, resolvedClient)}
     </div>
-    <p>Best regards,<br>${escapeHtml(companyName)} Team</p>
   `;
 }
 
@@ -139,7 +138,6 @@ async function sendViaAppsScript({
   appsScriptUrl,
   companyEmail,
   clientEmail,
-  companyName,
   companySubject,
   clientSubject,
   companyHtml,
@@ -152,7 +150,6 @@ async function sendViaAppsScript({
     body: JSON.stringify({
       companyEmail,
       applicantEmail: clientEmail || '',
-      companyName,
       companySubject,
       clientSubject,
       companyHtml,
@@ -199,12 +196,11 @@ async function sendApplicationEmails(payload) {
 
   const smtpUser = process.env.SMTP_USER;
   const companyEmail = process.env.COMPANY_EMAIL || smtpUser || 'reacherdoon@gmail.com';
-  const companyName = process.env.COMPANY_NAME || 'Quick Advance Cash';
 
   const companySubject = `New Landing Page Form Submission - ${firstName} ${lastName} (${applicationData.application_id || 'Pending'})`.trim();
   const clientSubject = `New Landing Page Form Submission - ${firstName} ${lastName} (${applicationData.application_id || 'Pending'})`.trim();
   const companyHtml = buildAdminHtml(firstName, lastName, applicationData, pageSource, resolvedClient);
-  const clientHtml = buildClientHtml(firstName, lastName, applicationData, companyName, pageSource, resolvedClient);
+  const clientHtml = buildClientHtml(firstName, lastName, applicationData, pageSource, resolvedClient);
 
   // Avoid sending duplicate email to the same inbox if Admin Panel client email equals company email
   const distinctClientEmail =
@@ -218,7 +214,6 @@ async function sendApplicationEmails(payload) {
       appsScriptUrl,
       companyEmail,
       clientEmail: distinctClientEmail,
-      companyName,
       companySubject,
       clientSubject,
       companyHtml,
@@ -231,7 +226,7 @@ async function sendApplicationEmails(payload) {
     };
   }
 
-  const fromAddress = `"${companyName}" <${smtpUser}>`;
+  const fromAddress = smtpUser;
   const transporter = createTransporter();
 
   const companyPromise = transporter.sendMail({
