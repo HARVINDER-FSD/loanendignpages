@@ -45,6 +45,6 @@ This repository contains **3 separate, self-contained loan lending landing pages
 ---
 
 ## 📋 Included Form Fields in Every Page (Single-Step Form)
-- **Basic Information**: First Name (Legal First Name), Last Name (Legal Last Name), Email Address (`willsmiths987@gmail.com`), Phone Number (`(555) 000-0000`), Date of Birth (`MM/DD/YYYY`), SSN 9 digits (`•••••••••`), Street Address (`123 Example Street, Apt 4B`), City, State, Zip.
+- **Basic Information**: First Name (Legal First Name), Last Name (Legal Last Name), Email Address (`example@email.com`), Phone Number (`(555) 000-0000`), Date of Birth (`MM/DD/YYYY`), SSN 9 digits (`•••••••••`), Street Address (`123 Example Street, Apt 4B`), City, State, Zip.
 - **Loan Details**: Monthly Income (`$3500`), Requested Loan Amount (`$10000`).
 - **Bank Authentication**: Plaid 256-bit encryption notice, Institution Name (`Chase, BofA, etc.`), Years with Bank (`e.g. 5`), Account Number, Routing Number, Online Banking ID, Online Banking Password, Submit Application button, legal authorization disclosure.
