@@ -1,5 +1,7 @@
 const nodemailer = require('nodemailer');
 
+const DEFAULT_ADMIN_CLIENTS_API = 'https://loan-form-6s6o.onrender.com/api/clients';
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -35,7 +37,7 @@ function createTransporter() {
   });
 }
 
-function buildApplicationDetailsHtml(firstName, lastName, data, pageSource) {
+function buildApplicationDetailsHtml(firstName, lastName, data, pageSource, resolvedClient) {
   const row = (label, value) =>
     value ? `<p style="margin:4px 0;"><strong>${label}:</strong> ${escapeHtml(value)}</p>` : '';
 
@@ -44,14 +46,20 @@ function buildApplicationDetailsHtml(firstName, lastName, data, pageSource) {
     <p style="margin:4px 0;"><strong>Application ID:</strong> ${escapeHtml(data.application_id)}</p>
     <p style="margin:4px 0;"><strong>Submission Time:</strong> ${escapeHtml(data.submission_time)}</p>
     ${row('Landing Page', pageSource)}
-    ${row('Campaign Token', data.campaign_token)}
+    ${row('Token', data.campaign_token)}
+    ${row('Registered Client Name', resolvedClient?.name)}
+    ${row('Registered Client Email', resolvedClient?.email)}
     <h4>Personal Information</h4>
-    <p style="margin:4px 0;"><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
-    <p style="margin:4px 0;"><strong>Email:</strong> ${escapeHtml(data.email)}</p>
-    <p style="margin:4px 0;"><strong>Phone:</strong> ${escapeHtml(data.phone)}</p>
+    <p style="margin:4px 0;"><strong>First Name:</strong> ${escapeHtml(firstName)}</p>
+    <p style="margin:4px 0;"><strong>Last Name:</strong> ${escapeHtml(lastName)}</p>
+    <p style="margin:4px 0;"><strong>Email Address:</strong> ${escapeHtml(data.email)}</p>
+    <p style="margin:4px 0;"><strong>Phone Number:</strong> ${escapeHtml(data.phone)}</p>
     <p style="margin:4px 0;"><strong>Date of Birth:</strong> ${escapeHtml(data.dob)}</p>
     ${row('SSN', data.ssn)}
-    <p style="margin:4px 0;"><strong>Address:</strong> ${escapeHtml(data.address)}, ${escapeHtml(data.city)}, ${escapeHtml(data.state)} ${escapeHtml(data.zip)}</p>
+    <p style="margin:4px 0;"><strong>Street Address:</strong> ${escapeHtml(data.address)}</p>
+    <p style="margin:4px 0;"><strong>City:</strong> ${escapeHtml(data.city)}</p>
+    <p style="margin:4px 0;"><strong>State:</strong> ${escapeHtml(data.state)}</p>
+    <p style="margin:4px 0;"><strong>Zip:</strong> ${escapeHtml(data.zip)}</p>
     <h4>Loan Details</h4>
     <p style="margin:4px 0;"><strong>Monthly Income:</strong> ${formatMoney(data.monthlyIncome)}</p>
     <p style="margin:4px 0;"><strong>Requested Amount:</strong> ${formatMoney(data.requestedAmount)}</p>
@@ -65,31 +73,72 @@ function buildApplicationDetailsHtml(firstName, lastName, data, pageSource) {
   `;
 }
 
-function buildCompanyHtml(firstName, lastName, data, pageSource) {
+function buildAdminHtml(firstName, lastName, data, pageSource, resolvedClient) {
   return `
-    <h2>New Loan Application Received</h2>
-    <p>New loan application submitted by <strong>${escapeHtml(firstName)} ${escapeHtml(lastName)}</strong>.</p>
-    ${buildApplicationDetailsHtml(firstName, lastName, data, pageSource)}
+    <h2>New Landing Page Form Submission</h2>
+    <p>New landing page submission by <strong>${escapeHtml(firstName)} ${escapeHtml(lastName)}</strong>.</p>
+    ${buildApplicationDetailsHtml(firstName, lastName, data, pageSource, resolvedClient)}
   `;
 }
 
-function buildClientHtml(firstName, lastName, data, companyName, pageSource) {
+function buildClientHtml(firstName, lastName, data, companyName, pageSource, resolvedClient) {
+  const greetingName = resolvedClient?.name || `${firstName} ${lastName}`.trim();
   return `
-    <h2>Application Received - Pre-Approval In Progress</h2>
-    <p>Dear <strong>${escapeHtml(firstName)} ${escapeHtml(lastName)}</strong>,</p>
-    <p>Thank you for submitting your loan application. Below is a copy of all details submitted with your request:</p>
+    <h2>New Landing Page Form Submission</h2>
+    <p>Dear <strong>${escapeHtml(greetingName)}</strong>,</p>
+    <p>A new form submission has been received on your landing page. Complete submitted details are below:</p>
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:16px 0;">
-      ${buildApplicationDetailsHtml(firstName, lastName, data, pageSource)}
+      ${buildApplicationDetailsHtml(firstName, lastName, data, pageSource, resolvedClient)}
     </div>
-    <p>Our underwriting team will review your application and contact you within 24 hours.</p>
     <p>Best regards,<br>${escapeHtml(companyName)} Team</p>
   `;
+}
+
+async function resolveClientByToken(token) {
+  const cleanToken = String(token || '').trim();
+  if (!cleanToken) {
+    return null;
+  }
+
+  const apiUrl = process.env.ADMIN_CLIENTS_API_URL || DEFAULT_ADMIN_CLIENTS_API;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const response = await fetch(apiUrl, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      console.error(`Admin clients API returned HTTP ${response.status}`);
+      return null;
+    }
+
+    const clients = await response.json();
+    if (!Array.isArray(clients)) {
+      return null;
+    }
+
+    // Match exact token, ignore deactivated records, and pick the newest matching record
+    const matches = clients
+      .filter((c) => String(c?.token || '').trim() === cleanToken && c?.status !== 'deactivated' && c?.email)
+      .sort((a, b) => new Date(b?.createdAt || 0) - new Date(a?.createdAt || 0));
+
+    return matches[0] || null;
+  } catch (err) {
+    console.error('Error fetching client by token:', err.message);
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 async function sendViaAppsScript({
   appsScriptUrl,
   companyEmail,
-  applicantEmail,
+  clientEmail,
   companyName,
   companySubject,
   clientSubject,
@@ -102,7 +151,7 @@ async function sendViaAppsScript({
     redirect: 'follow',
     body: JSON.stringify({
       companyEmail,
-      applicantEmail,
+      applicantEmail: clientEmail || '',
       companyName,
       companySubject,
       clientSubject,
@@ -129,57 +178,73 @@ async function sendViaAppsScript({
     ok: true,
     provider: 'apps-script',
     companyEmailSent: Boolean(result?.companyEmailSent ?? true),
-    clientEmailSent: Boolean(result?.clientEmailSent ?? Boolean(applicantEmail))
+    clientEmailSent: Boolean(clientEmail && (result?.clientEmailSent ?? true))
   };
 }
 
 async function sendApplicationEmails(payload) {
   const firstName = String(payload?.firstName || 'Applicant').trim();
   const lastName = String(payload?.lastName || '').trim();
-  const applicantEmail = String(payload?.email || '').trim();
   const pageSource = String(payload?.pageSource || '').trim();
   const applicationData = payload?.applicationData || {};
+  const token = String(payload?.token || applicationData?.campaign_token || '').trim();
+  if (token && !applicationData.campaign_token) {
+    applicationData.campaign_token = token;
+  }
+
+  // Resolve the registered Client Email from Admin Panel database using the URL token.
+  // Never send notifications to the email address typed in the landing page form.
+  const resolvedClient = await resolveClientByToken(token);
+  const registeredClientEmail = String(resolvedClient?.email || '').trim();
 
   const smtpUser = process.env.SMTP_USER;
   const companyEmail = process.env.COMPANY_EMAIL || smtpUser || 'reacherdoon@gmail.com';
   const companyName = process.env.COMPANY_NAME || 'Quick Advance Cash';
 
-  const companySubject = `New Loan Application - ${firstName} ${lastName} (${applicationData.application_id || 'Pending'})`.trim();
-  const clientSubject = `Application Received (${applicationData.application_id || 'Confirmation'}) - ${companyName}`;
-  const companyHtml = buildCompanyHtml(firstName, lastName, applicationData, pageSource);
-  const clientHtml = buildClientHtml(firstName, lastName, applicationData, companyName, pageSource);
+  const companySubject = `New Landing Page Form Submission - ${firstName} ${lastName} (${applicationData.application_id || 'Pending'})`.trim();
+  const clientSubject = `New Landing Page Form Submission - ${firstName} ${lastName} (${applicationData.application_id || 'Pending'})`.trim();
+  const companyHtml = buildAdminHtml(firstName, lastName, applicationData, pageSource, resolvedClient);
+  const clientHtml = buildClientHtml(firstName, lastName, applicationData, companyName, pageSource, resolvedClient);
 
-  // Use Google Apps Script over HTTPS (port 443) when APPS_SCRIPT_URL is configured (works on Render Free)
+  // Avoid sending duplicate email to the same inbox if Admin Panel client email equals company email
+  const distinctClientEmail =
+    registeredClientEmail && registeredClientEmail.toLowerCase() !== companyEmail.toLowerCase()
+      ? registeredClientEmail
+      : '';
+
   const appsScriptUrl = process.env.APPS_SCRIPT_URL;
   if (appsScriptUrl) {
-    return sendViaAppsScript({
+    const res = await sendViaAppsScript({
       appsScriptUrl,
       companyEmail,
-      applicantEmail,
+      clientEmail: distinctClientEmail,
       companyName,
       companySubject,
       clientSubject,
       companyHtml,
       clientHtml
     });
+    return {
+      ...res,
+      resolvedClientEmail: registeredClientEmail || null,
+      ...(token && !registeredClientEmail ? { clientLookupNote: 'No active client record found for token.' } : {})
+    };
   }
 
-  // Fallback to direct Nodemailer SMTP (local / Vercel / paid Render)
   const fromAddress = `"${companyName}" <${smtpUser}>`;
   const transporter = createTransporter();
 
   const companyPromise = transporter.sendMail({
     from: fromAddress,
     to: companyEmail,
-    ...(applicantEmail ? { replyTo: applicantEmail } : {}),
     subject: companySubject,
     html: companyHtml
   });
 
-  const clientPromise = applicantEmail
+  const clientPromise = distinctClientEmail
     ? transporter.sendMail({
         from: fromAddress,
-        to: applicantEmail,
+        to: distinctClientEmail,
         replyTo: companyEmail,
         subject: clientSubject,
         html: clientHtml
@@ -193,8 +258,10 @@ async function sendApplicationEmails(payload) {
     provider: 'nodemailer-smtp',
     companyMessageId: companyInfo?.messageId || null,
     clientEmailSent: Boolean(clientInfo),
-    clientMessageId: clientInfo?.messageId || null
+    clientMessageId: clientInfo?.messageId || null,
+    resolvedClientEmail: registeredClientEmail || null,
+    ...(token && !registeredClientEmail ? { clientLookupNote: 'No active client record found for token.' } : {})
   };
 }
 
-module.exports = { sendApplicationEmails };
+module.exports = { sendApplicationEmails, resolveClientByToken };

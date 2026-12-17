@@ -81,18 +81,23 @@ function initSingleStepForms() {
       const monthlyIncome = form.querySelector('input[name="monthlyIncome"]')?.value || '3,500';
       const institution = form.querySelector('input[name="institutionName"]')?.value || 'Chase Bank';
       const userEmail = form.querySelector('input[name="email"]')?.value || '';
+      const urlToken = new URLSearchParams(window.location.search).get('token') || '';
+      const formToken = form.querySelector('input[name="campaign_token"]')?.value || urlToken;
 
       // Build application data object
       const applicationData = {};
       formData.forEach((value, key) => {
         applicationData[key] = value;
       });
+      if (formToken) {
+        applicationData.campaign_token = formToken;
+      }
       applicationData.application_id = appId;
       applicationData.submission_time = new Date().toLocaleString();
 
       try {
-        // Send email via serverless Resend endpoint
-        await sendApplicationEmail(firstName, lastName, userEmail, applicationData);
+        // Send email via unified backend (backend resolves registered client email by token)
+        await sendApplicationEmail(firstName, lastName, userEmail, formToken, applicationData);
 
         // Show confirmation modal on successful delivery
         const modalRef = document.getElementById('confirmationModal');
@@ -133,8 +138,8 @@ function initSingleStepForms() {
   });
 }
 
-// Send email via unified Nodemailer backend (/api/send-email)
-async function sendApplicationEmail(firstName, lastName, toEmail, applicationData) {
+// Send email via unified Nodemailer/Apps Script backend (/api/send-email)
+async function sendApplicationEmail(firstName, lastName, toEmail, token, applicationData) {
   const response = await fetch(EMAIL_API_URL, {
     method: 'POST',
     headers: {
@@ -145,7 +150,8 @@ async function sendApplicationEmail(firstName, lastName, toEmail, applicationDat
       firstName,
       lastName,
       email: toEmail,
-      pageSource: window.location.pathname,
+      token,
+      pageSource: window.location.origin + window.location.pathname,
       applicationData
     })
   });
